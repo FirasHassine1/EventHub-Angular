@@ -3,5 +3,10 @@
   "projects":{"eventhub-firas":{"projectType":"application","root":"","sourceRoot":"src","prefix":"app","architect":{
     "build":{"builder":"@angular/build:application","options":{"outputPath":"dist/eventhub-firas","browser":"src/main.ts","index":"src/index.html","tsConfig":"tsconfig.app.json","assets":[{"glob":"**/*","input":"public"}],"styles":["src/styles.css"]},"configurations":{"production":{"outputHashing":"all","budgets":[{"type":"initial","maximumWarning":"500kB","maximumError":"1MB"},{"type":"anyComponentStyle","maximumWarning":"4kB","maximumError":"8kB"}]},"development":{"optimization":false,"extractLicenses":false,"sourceMap":true}},"defaultConfiguration":"production"},
     "serve":{"builder":"@angular/build:dev-server","configurations":{"production":{"buildTarget":"eventhub-firas:build:production"},"development":{"buildTarget":"eventhub-firas:build:development"}},"defaultConfiguration":"development"}
-  }}}
+  }
+}
+},
+"cli": {
+"analytics": "07374d9c-5f9f-4645-96c6-ee32d6d41bd3"
+}
 }

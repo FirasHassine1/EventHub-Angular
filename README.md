@@ -109,3 +109,9 @@ The source and automated test scenarios were prepared in an offline build enviro
 - Angular 21 documentation: https://v21.angular.dev/
 - Angular version compatibility: https://v21.angular.dev/reference/versions
 - Playwright: https://playwright.dev/docs/intro
+
+## Author
+
+- Name: Firas Hassine
+- Class: 4DAS_I1
+- Subject: Client-Side Applications
