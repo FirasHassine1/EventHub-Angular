@@ -1,0 +1,6 @@
+<a class="back" routerLink="/events">← Back to events</a>
+@if (event(); as item) {
+  <article class="panel detail"><div><img [src]="item.imageUrl" [alt]="item.title + ' illustration'" width="640" height="360"></div><div class="info"><p class="eyebrow">{{ item.category | uppercase }} / EVENT {{ item.id }}</p><h1>{{ item.title }}</h1><p class="description">{{ item.description }}</p><dl><div><dt>Date</dt><dd>{{ item.date | date:'EEEE, MMMM d, y' }}</dd></div><div><dt>Location</dt><dd>{{ item.place }}</dd></div><div><dt>Price</dt><dd>@if (item.price === 0) { Free } @else { {{ item.price | currency:'TND':'code':'1.0-2' }} }</dd></div></dl><a class="button" routerLink="/events">Explore more events</a></div></article>
+} @else {
+  <section class="panel missing"><p class="eyebrow">EVENT NOT FOUND</p><h1>Event not found</h1><p>No event matches ID {{ id() }}. It may not exist in our catalog.</p><a class="button" routerLink="/events">Return to events</a></section>
+}
