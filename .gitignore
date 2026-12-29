@@ -1,0 +1,10 @@
+/node_modules
+/dist
+/.angular
+/out-tsc
+/test-results
+/playwright-report
+/playwright/.cache
+/.vscode
+.DS_Store
+*.log
