@@ -1,0 +1,19 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div><p class="eyebrow">STUDENT LIFE / 2027</p><h1 id="hero-title">Good things<br>happen <em>together.</em></h1><p>Find your next workshop, meet new people, or take on a campus challenge. Your student life starts here.</p></div>
+  <div class="hero-stats"><div><strong>{{ events().length }}</strong><span>Campus events</span></div><div><strong>{{ favoriteCount() }}</strong><span>Saved favorites</span></div></div>
+</section>
+<section class="catalog" aria-labelledby="catalog-title">
+  <div class="catalog-heading"><div><p class="eyebrow">THE CATALOG</p><h2 id="catalog-title">Explore events</h2></div><p aria-live="polite" class="results">{{ filteredEvents().length }} of {{ events().length }} events</p></div>
+  <div class="toolbar">
+    <label class="search"><span>Search events</span><input type="search" placeholder="Search title or location…" [(ngModel)]="search"></label>
+    <label><span>Category</span><select [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)">@for (category of categories; track category) {<option [value]="category">{{ category }}</option>}</select></label>
+    <button type="button" class="secondary toggle" [class.active]="favoritesOnly()" [attr.aria-pressed]="favoritesOnly()" (click)="toggleFavoritesOnly()">♥ Favorites ({{ favoriteCount() }})</button>
+  </div>
+  <div class="event-grid">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card [event]="event" [favorite]="favorites().includes(event.id)" (favoriteToggle)="toggleFavorite($event)"></app-event-card>
+    } @empty {
+      <div class="empty"><h3>No events available</h3><p>Try a different category or clear your search and filters.</p><button type="button" (click)="resetFilters()">Clear filters</button></div>
+    }
+  </div>
+</section>
